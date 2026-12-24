@@ -1,0 +1,10 @@
+*.o
+minishell
+shell.tab.c
+shell.tab.h
+lex.yy.c
+labs/lab7/scheduler
+labs/lab8_9/threads
+labs/lab8_9/processes
+labs/lab8_9/memory
+*.zip
