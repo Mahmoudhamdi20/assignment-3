@@ -1,0 +1,188 @@
+===== external command with arguments =====
+minishell> echo one two three
+one two three
+minishell> 
+
+===== path containing a slash =====
+minishell> /bin/echo slash-ok
+slash-ok
+minishell> 
+
+===== empty and blank lines =====
+minishell> 
+minishell>    	  
+minishell> echo still-here
+still-here
+minishell> 
+
+===== comments =====
+minishell> # a comment
+minishell> echo visible # hidden
+visible
+minishell> 
+
+===== command not found =====
+minishell> nosuchcmd
+minishell: nosuchcmd: command not found
+minishell> echo status=$?
+status=127
+minishell> 
+
+===== not executable =====
+minishell> /etc/hostname
+minishell: /etc/hostname: Permission denied
+minishell> echo status=$?
+status=126
+minishell> 
+
+===== cd and pwd =====
+minishell> cd /tmp
+minishell> pwd
+/tmp
+minishell> 
+
+===== cd without argument =====
+minishell> cd
+minishell: cd: no directory given, going to HOME (/root)
+minishell> pwd
+/root
+minishell> 
+
+===== cd to missing directory =====
+minishell> cd /no/such/dir
+minishell: cd: /no/such/dir: No such file or directory
+minishell> 
+
+===== cd with too many arguments =====
+minishell> cd a b
+minishell: cd: too many arguments
+minishell> 
+
+===== variable expansion =====
+minishell> echo home=$HOME
+home=/root
+minishell> 
+
+===== braces in expansion =====
+minishell> X=ab
+minishell> echo ${X}cd
+abcd
+minishell> 
+
+===== undefined variable is empty =====
+minishell> echo [$NOPE_UNDEFINED]
+[]
+minishell> 
+
+===== several assignments =====
+minishell> A=1 B=$A
+minishell> echo $A$B
+11
+minishell> 
+
+===== exported to children =====
+minishell> GREETING=hi
+minishell> printenv GREETING
+hi
+minishell> 
+
+===== = inside an argument =====
+minishell> echo key=value
+key=value
+minishell> 
+
+===== output redirection =====
+minishell> echo first > o.txt
+minishell> cat o.txt
+first
+minishell> 
+
+===== output truncates =====
+minishell> echo old > t.txt
+minishell> echo new > t.txt
+minishell> wc -l < t.txt
+1
+minishell> 
+
+===== append redirection =====
+minishell> echo a > a.txt
+minishell> echo b >> a.txt
+minishell> wc -l < a.txt
+2
+minishell> 
+
+===== input redirection =====
+minishell> echo from-file > i.txt
+minishell> cat < i.txt
+from-file
+minishell> 
+
+===== built-in with redirection =====
+minishell> cd /tmp
+minishell> pwd > /tmp/tmp.iH2r1E8Ikp/p.txt
+minishell> cat /tmp/tmp.iH2r1E8Ikp/p.txt
+/tmp
+minishell> 
+
+===== missing input file =====
+minishell> cat < missing.txt
+minishell: missing.txt: No such file or directory
+minishell> 
+
+===== pipeline =====
+minishell> echo hello | tr a-z A-Z
+HELLO
+minishell> 
+
+===== pipeline with redirections =====
+minishell> echo abc > in.txt
+minishell> cat < in.txt | tr a-z A-Z > out.txt
+minishell> cat out.txt
+ABC
+minishell> 
+
+===== built-in in a pipeline =====
+minishell> cd /tmp
+minishell> pwd | cat
+/tmp
+minishell> 
+
+===== pipeline ends early =====
+minishell> yes | head -n 1
+y
+minishell> 
+
+===== background command =====
+minishell> sleep 1 &
+[background] pid 661
+minishell> 
+
+===== syntax: missing command =====
+minishell> | ls
+minishell: syntax error, unexpected |, expecting end of file
+minishell> echo recovered
+recovered
+minishell> 
+
+===== syntax: missing file name =====
+minishell> ls >
+minishell: syntax error, unexpected end of line, expecting word
+minishell> 
+
+===== syntax: two pipes =====
+minishell> echo a | cat | cat
+minishell: syntax error, unexpected |, expecting end of file
+minishell> 
+
+===== no descriptor leaks =====
+minishell> echo x | cat > f.txt
+minishell> pwd > g.txt
+minishell> ls /proc/self/fd | wc -l
+4
+minishell> 
+
+===== child reads remaining input =====
+minishell> cat
+left-over
+minishell> 
+
